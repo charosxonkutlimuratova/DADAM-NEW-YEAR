@@ -1,7 +1,23 @@
-from flask import Flask, render_template, request, redirect
-from datetime import datetime
+
+import os
+from flask import Flask, render_template, request
+import psycopg
 
 app = Flask(__name__)
+
+def get_connection():
+    return psycopg.connect(os.environ["DATABASE_URL"])
+
+def init_db():
+    with get_connection() as conn:
+        with conn.cursor() as cur:
+            cur.execute("""
+                CREATE TABLE IF NOT EXISTS wishes (
+                    id SERIAL PRIMARY KEY,
+                    wish_text TEXT NOT NULL,
+                    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+                )
+            """)
 
 @app.route("/")
 def home():
@@ -19,11 +35,19 @@ def wish():
 def save():
     wish_text = request.form.get("wish", "").strip()
 
-    if wish_text:
-        with open("wishes.txt", "a", encoding="utf-8") as file:
-            file.write(f"{datetime.now()} — {wish_text}\n")
+    if not wish_text:
+        return render_template("wish.html"), 400
+
+    with get_connection() as conn:
+        with conn.cursor() as cur:
+            cur.execute(
+                "INSERT INTO wishes (wish_text) VALUES (%s)",
+                (wish_text,)
+            )
 
     return render_template("thankyou.html")
 
+init_db()
+
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run()
