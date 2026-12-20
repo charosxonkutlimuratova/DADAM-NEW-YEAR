@@ -1,0 +1,59 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dadajonning istagi</title>
+<style>
+body {
+    background: linear-gradient(135deg,#071d19,#14533b);
+    color: white;
+    font-family: Georgia,serif;
+    text-align: center;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+}
+.card {
+    width: 85%;
+    max-width: 430px;
+    padding: 30px 20px;
+    border: 1px solid #d6ad50;
+    border-radius: 25px;
+    background: #ffffff12;
+}
+h1 {color: #f5d77c;}
+textarea {
+    width: 90%;
+    height: 130px;
+    padding: 12px;
+    border-radius: 12px;
+    font-size: 16px;
+}
+button {
+    margin-top: 18px;
+    padding: 14px 30px;
+    border: none;
+    border-radius: 30px;
+    background: #d6ad50;
+    font-size: 17px;
+    cursor: pointer;
+}
+</style>
+</head>
+<body>
+<div class="card">
+    <h1>🎁 Dadajon!</h1>
+    <h2>Yangi yil uchun nima xohlaysiz?</h2>
+    <p>O'z istagingizni yozing ❤️</p>
+    <form action="/save" method="POST">
+        <textarea name="wish" placeholder="Mening tilagim..." required></textarea>
+        <br>
+        <button type="submit">YUBORISH ❤️</button>
+    </form>
+</div>
+</body>
+</html>
